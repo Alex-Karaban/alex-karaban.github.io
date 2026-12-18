@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q/hRox9b71q+PyKF5eThxNvqU//q0PYB4qmyvkztspE=' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com; connect-src https://mc.yandex.ru https://mc.yandex.com; frame-src blob: https://mc.yandex.ru https://mc.yandex.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Заражение шифровальщиком: что делать и расследование атаки</title>
+<meta name="description" content="Шифровальщик зашифровал файлы или базу 1С? Что сделать в первые часы, как проверить возможность расшифровки без выкупа и выяснить, как зашли злоумышленники. Владивосток и удалённо по России.">
+<link rel="canonical" href="https://incident-response.ru/shifrovalshik/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Расследование киберинцидентов">
+<meta property="og:title" content="Заражение шифровальщиком: что делать и расследование атаки">
+<meta property="og:description" content="Что сделать в первые часы после атаки шифровальщика, можно ли вернуть данные без выкупа и как выяснить, откуда пришла атака.">
+<meta property="og:url" content="https://incident-response.ru/shifrovalshik/">
+<meta property="og:locale" content="ru_RU">
+<!-- Яндекс.Метрика: без вебвизора; клики по телефону и почте — автоматические цели -->
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=114660933", "ym");
+  ym(114660933, "init", {ssr: true, clickmap: true, trackLinks: true, accurateTrackBounce: true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114660933" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Яндекс.Метрика -->
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Расследование атаки шифровальщика",
+  "description": "Шифровальщик зашифровал файлы или базу 1С? Что сделать в первые часы, как проверить возможность расшифровки без выкупа и выяснить, как зашли злоумышленники. Владивосток и удалённо по России.",
+  "url": "https://incident-response.ru/shifrovalshik/",
+  "serviceType": "Расследование инцидентов информационной безопасности",
+  "areaServed": {
+   "@type": "Country",
+   "name": "Россия"
+  },
+  "provider": {
+   "@type": "ProfessionalService",
+   "name": "Расследование киберинцидентов",
+   "url": "https://incident-response.ru/",
+   "telephone": "+7-933-241-37-15"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Расследование киберинцидентов",
+    "item": "https://incident-response.ru/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Расследование атаки шифровальщика",
+    "item": "https://incident-response.ru/shifrovalshik/"
+   }
+  ]
+ }
+]
+</script>
+<style>
+  /* Шрифт Golos Text размещён на этом же сайте (лицензия SIL OFL, см. fonts/OFL.txt) */
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/golos-text-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/golos-text-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+  :root{
+    --ink:#16202b;
+    --ink-soft:#4a5867;
+    --paper:#f2f3f4;
+    --card:#ffffff;
+    --line:#d8dcdf;
+    --signal:#9e2b26;
+    --deep:#1f4b73;
+    --measure:34rem;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{
+    -webkit-text-size-adjust:100%;
+    direction:ltr;
+    text-align:left;
+  }
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    display:block;
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Golos Text","Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    font-weight:400;
+    text-align:left;
+  }
+  main{
+    display:block;
+    width:100%;
+    margin:0;
+    padding:0;
+  }
+  a{color:var(--deep)}
+
+  /* ЕДИНЫЙ ЦЕНТРИРОВАННЫЙ КОНТЕЙНЕР */
+  .wrap{
+    display:block;
+    width:100%;
+    max-width:60rem;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    padding-left:1.5rem;
+    padding-right:1.5rem;
+    float:none;
+    position:static;
+    text-align:left;
+  }
+
+  /* шапка */
+  .bar{
+    background:var(--ink);
+    color:#fff;
+    position:sticky;
+    top:0;
+    z-index:5;
+    width:100%;
+  }
+  .bar .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    min-height:3.5rem;
+    flex-wrap:wrap;
+    padding-top:.5rem;
+    padding-bottom:.5rem;
+  }
+  .bar b{font-weight:600;font-size:.95rem;letter-spacing:.01em}
+  .bar a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1.05rem;
+    white-space:nowrap;
+    border-bottom:2px solid rgba(255,255,255,.35);
+  }
+  .bar a:hover{border-bottom-color:#fff}
+
+  /* первый экран */
+  .hero{
+    padding-top:4rem;
+    padding-bottom:3rem;
+    text-align:left;
+  }
+  .kicker{font-size:1rem;line-height:1.4;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);margin:0 0 1.25rem}
+  .deadline{
+    font-size:clamp(3.2rem,12vw,6.5rem);
+    line-height:.92;
+    font-weight:700;
+    letter-spacing:-.03em;
+    color:var(--signal);
+    margin:0;
+  }
+  .deadline span{display:block;font-size:.26em;letter-spacing:0;color:var(--ink);font-weight:600;margin-top:.9rem;line-height:1.35}
+  .hero p{max-width:var(--measure);color:var(--ink-soft);margin:1.5rem 0 0}
+  .hero .call{
+    display:inline-block;
+    margin-top:2rem;
+    background:var(--ink);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1.15rem;
+    padding:.9rem 1.6rem;
+    border-radius:2px;
+  }
+  .hero .call:hover{background:var(--deep)}
+  .hero .free{margin-top:.8rem;font-size:.95rem;color:var(--ink-soft)}
+
+  section{
+    padding:3rem 0;
+    border-top:1px solid var(--line);
+    width:100%;
+    margin:0;
+  }
+  h2{font-size:1.6rem;font-weight:600;letter-spacing:-.01em;margin:0 0 1.4rem}
+  h3{font-size:1.1rem;font-weight:600;margin:0 0 .4rem}
+  p{margin:0 0 1rem}
+  .lead{max-width:var(--measure);color:var(--ink-soft)}
+
+  /* первые часы */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{
+    counter-increment:s;
+    position:relative;
+    padding:.6rem 0 .6rem 3rem;
+    max-width:var(--measure);
+    border-bottom:1px solid var(--line);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    content:counter(s);
+    position:absolute;
+    left:0;
+    top:.6rem;
+    width:1.9rem;
+    height:1.9rem;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:.9rem;
+    font-weight:600;
+  }
+  .steps b{font-weight:600}
+  .steps small{display:block;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+
+  /* услуги */
+  .services{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);width:100%}
+  @media(min-width:720px){.services{grid-template-columns:1fr 1fr}}
+  .svc{background:var(--card);padding:1.5rem}
+  .svc p{color:var(--ink-soft);font-size:.97rem;margin-bottom:.9rem}
+  .price{font-weight:600;color:var(--ink)}
+  .note{margin-top:1.2rem;font-size:.95rem;color:var(--ink-soft);max-width:var(--measure)}
+
+  /* экспертиза */
+  .about{max-width:var(--measure)}
+  .facts{list-style:none;margin:1.2rem 0 0;padding:0}
+  .facts li{padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.97rem}
+  .facts li:last-child{border-bottom:none}
+
+  /* контакты */
+  .contacts{display:flex;flex-wrap:wrap;gap:2.5rem}
+  .contacts div{min-width:12rem}
+  .contacts .k{font-size:.9rem;color:var(--ink-soft);margin-bottom:.2rem}
+  .contacts .v{font-size:1.25rem;font-weight:600}
+  .contacts .v a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--line)}
+  .contacts .v a:hover{border-bottom-color:var(--deep)}
+
+  footer{
+    padding:2rem 0 3rem;
+    font-size:.9rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    width:100%;
+    margin:0;
+  }
+  footer p{max-width:var(--measure);margin-bottom:.5rem}
+
+  a:focus-visible,.call:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8eaec;--ink-soft:#a3adb7;--paper:#141a20;--card:#1b232b;--line:#2c3740;--signal:#d9635c;--deep:#7fb0dd}
+    .bar{background:#0d1217}
+    .hero .call{background:var(--deep);color:#0d1217}
+    .hero .call:hover{background:#a6cdf0}
+    .contacts .v a{color:var(--ink)}
+  }
+  .bar b a{color:#fff;text-decoration:none}
+  .crumb{font-size:.95rem;margin:0 0 1.25rem}
+  .crumb a{color:var(--ink-soft)}
+  .page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0}
+  .page ul.plain{max-width:var(--measure);padding-left:1.2rem;margin:0}
+  .page ul.plain li{margin:.45rem 0;color:var(--ink-soft)}
+  .page ul.plain b{color:var(--ink);font-weight:600}
+  .deadlines{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.2rem}
+  .deadlines div{background:var(--card);padding:1.4rem}
+  .deadlines .t{font-size:2.2rem;font-weight:700;color:var(--signal);line-height:1}
+  .deadlines p{color:var(--ink-soft);font-size:.97rem;margin:.7rem 0 0}
+  .prices p{max-width:var(--measure)}
+</style>
+
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <b><a href="/">Расследование киберинцидентов</a></b>
+    <a href="tel:+79332413715">+7 933 241-37-15</a>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="wrap hero">
+    <p class="crumb"><a href="/">← Все услуги</a></p>
+    <h1>Заражение шифровальщиком: что делать и как расследовать</h1>
+    <p>Файлы на компьютерах или сервере зашифрованы, база 1С не открывается, на рабочем столе записка с требованием выкупа. Помогаем в первые часы не потерять то, что ещё можно спасти, проверяем, можно ли вернуть данные без выкупа, и выясняем, как злоумышленники попали внутрь и что успели забрать.</p>
+    <a class="call" href="tel:+79332413715">Позвонить: +7 933 241-37-15</a>
+    <div class="free">Первичная консультация бесплатно, в том числе ночью и в выходные.</div>
+  </div>
+
+  <section id="first-hours">
+    <div class="wrap">
+      <h2>Что сделать в первые часы</h2>
+      <p class="lead">Самые дорогие ошибки обычно случаются в первый час, когда все торопятся вернуть работу.</p>
+      <ol class="steps">
+        <li><b>Отключите заражённые машины от сети, но не выключайте их</b>
+          <small>Выдерните сетевой кабель или отключите Wi-Fi. В оперативной памяти могут остаться ключи шифрования и следы вредоносной программы, а при выключении они пропадут.</small>
+        </li>
+        <li><b>Сохраните записку с требованием и несколько зашифрованных файлов</b>
+          <small>По ним определяется, какой это шифровальщик и есть ли для него дешифратор. Не удаляйте и не переименовывайте их.</small>
+        </li>
+        <li><b>Не запускайте «дешифраторы» из интернета на оригиналах</b>
+          <small>Неподходящая программа может повредить файлы окончательно. Пробовать можно только на копиях.</small>
+        </li>
+        <li><b>Не восстанавливайтесь из резервной копии сразу</b>
+          <small>Если злоумышленник ещё внутри, он зашифрует систему снова. Сначала проверьте, что резервная копия не тронута, а доступ к сети закрыт.</small>
+        </li>
+        <li><b>Не спешите платить и вступать в переписку</b>
+          <small>Выкуп не гарантирует ни расшифровки, ни того, что украденные данные не опубликуют. Сначала стоит проверить другие способы.</small>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="recovery">
+    <div class="wrap">
+      <h2>Можно ли вернуть данные без выкупа</h2>
+      <p class="lead">Иногда да. Шансы оцениваем бесплатно при первом звонке по записке и примеру зашифрованного файла.</p>
+      <ul class="plain">
+        <li><b>Готовые дешифраторы.</b> Для части известных семейств шифровальщиков их выпустили антивирусные компании и полиция разных стран.</li>
+        <li><b>Теневые и резервные копии.</b> Шифровальщики стараются их удалить, но удаётся это не всегда.</li>
+        <li><b>Частичное шифрование.</b> Многие современные шифровальщики ради скорости шифруют только часть большого файла. Базы данных, включая 1С, и образы виртуальных машин иногда удаётся частично восстановить.</li>
+        <li><b>Ошибки в самом шифровальщике.</b> Редкость, но такие случаи бывают.</li>
+      </ul>
+      <p class="note">Гарантий здесь не бывает. Если шифровальщик написан без ошибок, а копий не осталось, без ключа данные не вернуть, и мы скажем об этом сразу.</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Почему мало просто восстановить систему</h2>
+      <p class="lead">Шифрование почти всегда последний шаг атаки. До него злоумышленники обычно несколько дней или недель находятся внутри сети: получают пароли администраторов, оставляют себе запасные входы и выгружают данные, чтобы потом шантажировать публикацией. Если просто восстановиться из копии, все эти входы останутся, и атака повторится.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>Что выясняет расследование</h2>
+      <ol class="steps">
+        <li><b>Как зашли</b>
+          <small>Удалённый рабочий стол или VPN без второго фактора, уязвимость на сервере, фишинговое письмо, учётная запись подрядчика.</small>
+        </li>
+        <li><b>Сколько были внутри и что делали</b>
+          <small>Хронология по журналам и следам в системе: какие машины затронуты, какие учётные записи захвачены.</small>
+        </li>
+        <li><b>Что забрали</b>
+          <small>Были ли выгружены данные до шифрования. Если там персональные данные, это ещё и утечка, о которой нужно <a href="/utechka-dannyh/">уведомить Роскомнадзор</a>.</small>
+        </li>
+        <li><b>Что оставили</b>
+          <small>Список учётных записей, задач, служб и программ удалённого доступа, которые нужно убрать, чтобы закрыть доступ полностью.</small>
+        </li>
+        <li><b>Как не допустить повторения</b>
+          <small>Конкретные шаги по итогам: что закрыть, что настроить, где хранить резервные копии, чтобы они пережили следующую атаку.</small>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="prices" class="prices">
+    <div class="wrap">
+      <h2>Стоимость</h2>
+      <p>Расследование атаки шифровальщика — от 150 000 ₽. Точную сумму называем после короткого разговора, до начала работ и письменно. Во Владивостоке и пригороде работаем с выездом, в остальных случаях подскажем, как снять данные своими силами.</p>
+      <p>Если атаки не было, но хочется понять, переживёт ли её компания, посмотрите <a href="/#services">проверку устойчивости к шифровальщикам</a>.</p>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <h2>Связаться</h2>
+      <div class="contacts">
+        <div>
+          <div class="k">Телефон, круглосуточно</div>
+          <div class="v"><a href="tel:+79332413715">+7 933 241-37-15</a></div>
+        </div>
+        <div>
+          <div class="k">Почта</div>
+          <div class="v"><a href="mailto:dfir-lab@ya.ru">dfir-lab@ya.ru</a></div>
+        </div>
+      </div>
+      <p class="note">Если инцидент уже идёт, звоните, а не пишите: письмо могут прочитать через несколько часов, а сейчас это много.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">Все услуги</a> · <a href="/utechka-dannyh/">Утечка персональных данных</a> · <a href="/shifrovalshik/">Заражение шифровальщиком</a></p>
+    <p>Информация на сайте носит справочный характер и не является публичной офертой. Стоимость и сроки определяются по итогам оценки объёма работ и фиксируются в договоре.</p>
+    <p>Услуги оказываются в статусе самозанятого по договору возмездного оказания услуг. Работы по технической защите конфиденциальной информации, подлежащие лицензированию, не выполняются.</p>
+    <p>Владивосток, работа по всей России удалённо.</p>
+  </div>
+</footer>
+
+</body>
+</html>
