@@ -18,6 +18,11 @@
 <meta property="og:description" content="Какие данные собирает сайт и как от этого отказаться.">
 <meta property="og:url" content="https://incident-response.ru/privacy/">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://incident-response.ru/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Как они вошли и вернутся ли. Расследование киберинцидентов">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Яндекс Метрика загружается только после согласия посетителя, см. consent.js -->
 <script src="/consent.js" defer></script>
 <script type="application/ld+json">
@@ -247,6 +252,7 @@
   }
   .bar b a{color:#fff;text-decoration:none}
   .crumb{font-size:.95rem;margin:0 0 1.25rem}
+  .hero .crumb{margin:0 0 1rem}
   .crumb a{color:var(--ink-soft)}
   .page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0}
   .page ul.plain{max-width:var(--measure);padding-left:1.2rem;margin:0}
@@ -257,8 +263,10 @@
   .deadlines .t{font-size:2.2rem;font-weight:700;color:var(--signal);line-height:1}
   .deadlines p{color:var(--ink-soft);font-size:.97rem;margin:.7rem 0 0}
   .prices p{max-width:var(--measure)}
+  @media (max-width:389px){.page h1{font-size:1.55rem}}
   .choice{display:flex;flex-wrap:wrap;gap:.6rem}
   /* === Точечная косметика === */
+  html{scroll-padding-top:2.5rem} /* липкая шапка не закрывает заголовок при переходе по якорю */
   .deadline span{font-size:clamp(1.1rem,2.2vw,1.65rem);margin-top:.8rem}
   .price{font-size:1.3rem;letter-spacing:-.01em}
   .price small{margin-top:.3rem;letter-spacing:0}
@@ -317,11 +325,11 @@
     <div class="wrap">
       <h2>Какие данные и зачем</h2>
       <ul class="plain">
-        <li><b>Статистика посещений.</b> Если вы разрешили это в баннере, на сайте работает Яндекс Метрика (без Вебвизора). Без согласия её скрипт не загружается. Метрика собирает обезличенные сведения: страницы, источник перехода, тип устройства и браузера, примерное местоположение по IP-адресу, файлы cookie. Цель — понимать, какие страницы полезны. Данные обрабатывает ООО «Яндекс» по своим условиям.</li>
+        <li><b>Статистика посещений.</b> Если вы разрешили это в баннере, на сайте работает Яндекс Метрика (без Вебвизора). Без согласия её скрипт не загружается. Метрика собирает файлы cookie, IP-адрес, сведения об устройстве и браузере, источник перехода и просмотренные страницы. Цель — понимать, какие страницы полезны. По нашему поручению данные обрабатывает ООО «ЯНДЕКС» (Москва, ул. Льва Толстого, д. 16).</li>
         <li><b>Обращения.</b> Если вы звоните или пишете, мы получаем номер телефона или адрес почты и то, что вы сами расскажете. Цель — ответить и, если договоримся, заключить и исполнить договор.</li>
         <li><b>Данные, полученные при расследовании.</b> Обрабатываются только по договору и соглашению о неразглашении, в объёме, нужном для работы, и возвращаются или уничтожаются по его условиям.</li>
       </ul>
-      <p class="note">Форм, регистрации и оплаты на сайте нет. Данные не продаются и не передаются третьим лицам, кроме случаев, прямо предусмотренных законом.</p>
+      <p class="note">Форм, регистрации и оплаты на сайте нет. Данные не продаются. То, что вы сообщили при обращении или передали для расследования, третьим лицам не передаётся, кроме случаев, прямо предусмотренных законом.</p>
     </div>
   </section>
 
@@ -334,7 +342,7 @@
         <button type="button" class="btn" data-ym-consent="no">Отключить статистику</button>
       </p>
       <p class="lead" data-ym-status role="status">Кнопки работают при включённом JavaScript. Без него Метрика не загружается.</p>
-      <p class="lead">Файлы cookie можно отключить или удалить в настройках браузера, сайт продолжит работать. Яндекс позволяет отказаться от Метрики своим блокировщиком: yandex.ru/support/metrica/general/opt-out.html. Вы можете запросить сведения об обработке ваших данных, их уточнение или удаление, написав на <a href="mailto:dfir-lab@ya.ru">dfir-lab@ya.ru</a>; ответим в сроки, установленные законом 152-ФЗ.</p>
+      <p class="lead">Файлы cookie можно отключить или удалить в настройках браузера, сайт продолжит работать. Яндекс позволяет отказаться от Метрики <a href="https://yandex.ru/support/metrica/general/opt-out.html">своим блокировщиком</a>. Вы можете запросить сведения об обработке ваших данных, их уточнение или удаление, написав на <a href="mailto:dfir-lab@ya.ru">dfir-lab@ya.ru</a>; ответим в сроки, установленные законом 152-ФЗ.</p>
     </div>
   </section>
 

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Страница не найдена — Расследование киберинцидентов</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* Шрифт Golos Text размещён на этом же сайте (лицензия SIL OFL, см. fonts/OFL.txt) */
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/golos-text-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"Golos Text";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/golos-text-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+  :root{
+    --ink:#16202b;
+    --ink-soft:#4a5867;
+    --paper:#f2f3f4;
+    --card:#ffffff;
+    --line:#d8dcdf;
+    --signal:#9e2b26;
+    --deep:#1f4b73;
+    --measure:34rem;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{
+    -webkit-text-size-adjust:100%;
+    direction:ltr;
+    text-align:left;
+  }
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    display:block;
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Golos Text","Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    font-weight:400;
+    text-align:left;
+  }
+  main{
+    display:block;
+    width:100%;
+    margin:0;
+    padding:0;
+  }
+  a{color:var(--deep)}
+
+  /* ЕДИНЫЙ ЦЕНТРИРОВАННЫЙ КОНТЕЙНЕР */
+  .wrap{
+    display:block;
+    width:100%;
+    max-width:60rem;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    padding-left:1.5rem;
+    padding-right:1.5rem;
+    float:none;
+    position:static;
+    text-align:left;
+  }
+
+  /* шапка */
+  .bar{
+    background:var(--ink);
+    color:#fff;
+    position:sticky;
+    top:0;
+    z-index:5;
+    width:100%;
+  }
+  .bar .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    min-height:3.5rem;
+    flex-wrap:wrap;
+    padding-top:.5rem;
+    padding-bottom:.5rem;
+  }
+  .bar b{font-weight:600;font-size:.95rem;letter-spacing:.01em}
+  .bar a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1.05rem;
+    white-space:nowrap;
+    border-bottom:2px solid rgba(255,255,255,.35);
+  }
+  .bar a:hover{border-bottom-color:#fff}
+
+  /* первый экран */
+  .hero{
+    padding-top:4rem;
+    padding-bottom:3rem;
+    text-align:left;
+  }
+  .kicker{font-size:1rem;line-height:1.4;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);margin:0 0 1.25rem}
+  .deadline{
+    font-size:clamp(3.2rem,12vw,6.5rem);
+    line-height:.92;
+    font-weight:700;
+    letter-spacing:-.03em;
+    color:var(--signal);
+    margin:0;
+  }
+  .deadline span{display:block;font-size:.26em;letter-spacing:0;color:var(--ink);font-weight:600;margin-top:.9rem;line-height:1.35}
+  .hero p{max-width:var(--measure);color:var(--ink-soft);margin:1.5rem 0 0}
+  .hero .call{
+    display:inline-block;
+    margin-top:2rem;
+    background:var(--ink);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1.15rem;
+    padding:.9rem 1.6rem;
+    border-radius:2px;
+  }
+  .hero .call:hover{background:var(--deep)}
+  .hero .free{margin-top:.8rem;font-size:.95rem;color:var(--ink-soft)}
+
+  section{
+    padding:3rem 0;
+    border-top:1px solid var(--line);
+    width:100%;
+    margin:0;
+  }
+  h2{font-size:1.6rem;font-weight:600;letter-spacing:-.01em;margin:0 0 1.4rem}
+  h3{font-size:1.1rem;font-weight:600;margin:0 0 .4rem}
+  p{margin:0 0 1rem}
+  .lead{max-width:var(--measure);color:var(--ink-soft)}
+
+  /* первые часы */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{
+    counter-increment:s;
+    position:relative;
+    padding:.6rem 0 .6rem 3rem;
+    max-width:var(--measure);
+    border-bottom:1px solid var(--line);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    content:counter(s);
+    position:absolute;
+    left:0;
+    top:.6rem;
+    width:1.9rem;
+    height:1.9rem;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:.9rem;
+    font-weight:600;
+  }
+  .steps b{font-weight:600}
+  .steps small{display:block;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+
+  /* услуги */
+  .services{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);width:100%}
+  @media(min-width:720px){.services{grid-template-columns:1fr 1fr}}
+  .svc{background:var(--card);padding:1.5rem}
+  .svc p{color:var(--ink-soft);font-size:.97rem;margin-bottom:.9rem}
+  .price{font-weight:600;color:var(--ink)}
+  .price small{display:block;font-weight:400;font-size:.85rem;color:var(--ink-soft)}
+  .note{margin-top:1.2rem;font-size:.95rem;color:var(--ink-soft);max-width:var(--measure)}
+
+  /* экспертиза */
+  .about{max-width:var(--measure)}
+  .facts{list-style:none;margin:1.2rem 0 0;padding:0}
+  .facts li{padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.97rem}
+  .facts li:last-child{border-bottom:none}
+
+  /* контакты */
+  .contacts{display:flex;flex-wrap:wrap;gap:2.5rem}
+  .contacts div{min-width:12rem}
+  .contacts .k{font-size:.9rem;color:var(--ink-soft);margin-bottom:.2rem}
+  .contacts .v{font-size:1.25rem;font-weight:600}
+  .contacts .v a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--line)}
+  .contacts .v a:hover{border-bottom-color:var(--deep)}
+
+  footer{
+    padding:2rem 0 3rem;
+    font-size:.9rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    width:100%;
+    margin:0;
+  }
+  footer p{max-width:var(--measure);margin-bottom:.5rem}
+
+  a:focus-visible,.call:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8eaec;--ink-soft:#a3adb7;--paper:#141a20;--card:#1b232b;--line:#2c3740;--signal:#d9635c;--deep:#7fb0dd}
+    .bar{background:#0d1217}
+    .hero .call{background:var(--deep);color:#0d1217}
+    .hero .call:hover{background:#a6cdf0}
+    .contacts .v a{color:var(--ink)}
+  }
+  .bar b a{color:#fff;text-decoration:none}
+  .crumb{font-size:.95rem;margin:0 0 1.25rem}
+  .hero .crumb{margin:0 0 1rem}
+  .crumb a{color:var(--ink-soft)}
+  .page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0}
+  .page ul.plain{max-width:var(--measure);padding-left:1.2rem;margin:0}
+  .page ul.plain li{margin:.45rem 0;color:var(--ink-soft)}
+  .page ul.plain b{color:var(--ink);font-weight:600}
+  .deadlines{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.2rem}
+  .deadlines div{background:var(--card);padding:1.4rem}
+  .deadlines .t{font-size:2.2rem;font-weight:700;color:var(--signal);line-height:1}
+  .deadlines p{color:var(--ink-soft);font-size:.97rem;margin:.7rem 0 0}
+  .prices p{max-width:var(--measure)}
+  @media (max-width:389px){.page h1{font-size:1.55rem}}
+  .choice{display:flex;flex-wrap:wrap;gap:.6rem}
+  /* === Точечная косметика === */
+  html{scroll-padding-top:2.5rem} /* липкая шапка не закрывает заголовок при переходе по якорю */
+  .deadline span{font-size:clamp(1.1rem,2.2vw,1.65rem);margin-top:.8rem}
+  .price{font-size:1.3rem;letter-spacing:-.01em}
+  .price small{margin-top:.3rem;letter-spacing:0}
+  /* название в шапке внутренних страниц — ссылка, размер берёт от .bar b, а не от телефона */
+  .bar b a{font-size:inherit;border-bottom:0;white-space:normal}
+  .btn{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--ink-soft);border-radius:2px;padding:.5rem 1rem;min-height:2.75rem;cursor:pointer}
+  .btn:hover{border-color:var(--deep);color:var(--deep)}
+  .btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+
+  @media (max-width:719px){
+    .bar .wrap{flex-wrap:nowrap;gap:.5rem;min-height:0;padding-top:.5rem;padding-bottom:.5rem}
+    .bar b{font-size:.8rem}
+    .bar a{font-size:.9rem}
+
+    .hero{padding-top:1.6rem;padding-bottom:2.2rem}
+    .kicker{margin-bottom:.9rem;font-size:.92rem}
+    .deadline{font-size:2.65rem}
+    .hero p{margin-top:.95rem;font-size:.98rem}
+    .hero .call{display:block;text-align:center;margin-top:1.2rem;padding:.85rem 1rem;font-size:1.05rem}
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{--card:#202a34}
+    .services,.deadlines{background:#33414e;border-color:#33414e}
+    .hero .call{background:#b5342b;color:#fff}
+    .hero .call:hover{background:#c9453a}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <b><a href="/">Расследование киберинцидентов</a></b>
+    <a href="tel:+79332413715">+7 933 241-37-15</a>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="wrap hero">
+    <h1>Такой страницы нет</h1>
+    <p>Возможно, в адресе опечатка или страницу перенесли. Если у вас инцидент, не ищите дальше, позвоните.</p>
+    <a class="call" href="tel:+79332413715">Позвонить: +7 933 241-37-15</a>
+    <div class="free">Первичная консультация бесплатно, в том числе ночью и в выходные.</div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Что произошло</h2>
+      <ul class="plain">
+        <li><a href="/shifrovalshik/">Файлы зашифрованы, требуют выкуп</a></li>
+        <li><a href="/vzlom-servera/">Взломали сервер или сайт</a></li>
+        <li><a href="/utechka-dannyh/">Утекли персональные данные</a></li>
+        <li><a href="/">Все услуги и цены</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">Все услуги</a> · <a href="/utechka-dannyh/">Утечка персональных данных</a> · <a href="/shifrovalshik/">Заражение шифровальщиком</a> · <a href="/vzlom-servera/">Взлом сервера или сайта</a> · <a href="/privacy/">Политика конфиденциальности</a></p>
+    <p>Информация на сайте носит справочный характер и не является публичной офертой. Стоимость и сроки определяются по итогам оценки объёма работ и фиксируются в договоре.</p>
+    <p>Услуги консультационные и аналитические: исследование следов инцидента, заключение и рекомендации. Оказываются в статусе самозанятого по договору возмездного оказания услуг с организациями и ИП. Контроль защищённости, мониторинг информационной безопасности, аттестация, проектирование, установка и настройка средств защиты информации не выполняются: это работы организаций с лицензией ФСТЭК.</p>
+    <p>Владивосток, работа по всей России удалённо.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Взломали сайт или сервер? Что сделать сразу, как найти точку входа, веб-шеллы и закрепление злоумышленника и найти, что он оставил для возвращения. Удалённо по всей России.">
+<meta name="description" content="Взломали сайт или сервер? Что сделать сразу, как найти точку входа, веб-шеллы и всё, что злоумышленник оставил для возвращения. Удалённо по всей России.">
 <link rel="canonical" href="https://incident-response.ru/vzlom-servera/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Расследование киберинцидентов">
@@ -18,6 +18,11 @@
 <meta property="og:description" content="Как зашли, что сделали и что оставили: расследование взлома сервера или сайта и поиск следов взлома.">
 <meta property="og:url" content="https://incident-response.ru/vzlom-servera/">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://incident-response.ru/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Как они вошли и вернутся ли. Расследование киберинцидентов">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Яндекс Метрика загружается только после согласия посетителя, см. consent.js -->
 <script src="/consent.js" defer></script>
 <script type="application/ld+json">
@@ -26,7 +31,7 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Расследование взлома сервера или сайта",
-  "description": "Взломали сайт или сервер? Что сделать сразу, как найти точку входа, веб-шеллы и закрепление злоумышленника и найти, что он оставил для возвращения. Удалённо по всей России.",
+  "description": "Взломали сайт или сервер? Что сделать сразу, как найти точку входа, веб-шеллы и всё, что злоумышленник оставил для возвращения. Удалённо по всей России.",
   "url": "https://incident-response.ru/vzlom-servera/",
   "serviceType": "Расследование инцидентов информационной безопасности",
   "areaServed": {
@@ -265,6 +270,7 @@
   }
   .bar b a{color:#fff;text-decoration:none}
   .crumb{font-size:.95rem;margin:0 0 1.25rem}
+  .hero .crumb{margin:0 0 1rem}
   .crumb a{color:var(--ink-soft)}
   .page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0}
   .page ul.plain{max-width:var(--measure);padding-left:1.2rem;margin:0}
@@ -276,6 +282,7 @@
   .deadlines p{color:var(--ink-soft);font-size:.97rem;margin:.7rem 0 0}
   .prices p{max-width:var(--measure)}
   /* === Точечная косметика === */
+  html{scroll-padding-top:2.5rem} /* липкая шапка не закрывает заголовок при переходе по якорю */
   .deadline span{font-size:clamp(1.1rem,2.2vw,1.65rem);margin-top:.8rem}
   .price{font-size:1.3rem;letter-spacing:-.01em}
   .price small{margin-top:.3rem;letter-spacing:0}
@@ -394,7 +401,7 @@
     <div class="wrap">
       <h2>Стоимость</h2>
       <p>Поиск следов взлома — от 70 000 ₽. Расследование взлома — от 150 000 ₽ за один сервер или сайт либо до 5 рабочих станций, каждый следующий сервер — +50 000 ₽, взлом во всей сети — от 500 000 ₽; первые выводы обычно через 1–2 дня, отчёт — в течение двух недель. Точную сумму называем после короткого разговора, до начала работ и письменно. Работаем удалённо по всей России: с Linux- и Windows-серверами, сайтами на популярных CMS, облачными и арендованными серверами.</p>
-      <p>Если сервер зашифрован, смотрите страницу про <a href="/shifrovalshik/">шифровальщики</a>.</p>
+      <p>Если сервер зашифрован, смотрите страницу про <a href="/shifrovalshik/">шифровальщиков</a>.</p>
     </div>
   </section>
 
