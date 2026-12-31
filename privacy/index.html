@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q/hRox9b71q+PyKF5eThxNvqU//q0PYB4qmyvkztspE=' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com; connect-src https://mc.yandex.ru https://mc.yandex.com; frame-src blob: https://mc.yandex.ru https://mc.yandex.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com; connect-src https://mc.yandex.ru https://mc.yandex.com; frame-src blob: https://mc.yandex.ru https://mc.yandex.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Политика конфиденциальности — Расследование киберинцидентов</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -18,17 +18,8 @@
 <meta property="og:description" content="Какие данные собирает сайт и как от этого отказаться.">
 <meta property="og:url" content="https://incident-response.ru/privacy/">
 <meta property="og:locale" content="ru_RU">
-<!-- Яндекс.Метрика: без вебвизора; клики по телефону и почте — автоматические цели -->
-<script>
-  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-  m[i].l=1*new Date();
-  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=114660933", "ym");
-  ym(114660933, "init", {ssr: true, clickmap: true, trackLinks: true, accurateTrackBounce: true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114660933" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-<!-- /Яндекс.Метрика -->
+<!-- Яндекс Метрика загружается только после согласия посетителя, см. consent.js -->
+<script src="/consent.js" defer></script>
 <script type="application/ld+json">
 [
  {
@@ -266,6 +257,35 @@
   .deadlines .t{font-size:2.2rem;font-weight:700;color:var(--signal);line-height:1}
   .deadlines p{color:var(--ink-soft);font-size:.97rem;margin:.7rem 0 0}
   .prices p{max-width:var(--measure)}
+  .choice{display:flex;flex-wrap:wrap;gap:.6rem}
+  /* === Точечная косметика === */
+  .deadline span{font-size:clamp(1.1rem,2.2vw,1.65rem);margin-top:.8rem}
+  .price{font-size:1.3rem;letter-spacing:-.01em}
+  .price small{margin-top:.3rem;letter-spacing:0}
+  /* название в шапке внутренних страниц — ссылка, размер берёт от .bar b, а не от телефона */
+  .bar b a{font-size:inherit;border-bottom:0;white-space:normal}
+  .btn{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--ink-soft);border-radius:2px;padding:.5rem 1rem;min-height:2.75rem;cursor:pointer}
+  .btn:hover{border-color:var(--deep);color:var(--deep)}
+  .btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+
+  @media (max-width:719px){
+    .bar .wrap{flex-wrap:nowrap;gap:.5rem;min-height:0;padding-top:.5rem;padding-bottom:.5rem}
+    .bar b{font-size:.8rem}
+    .bar a{font-size:.9rem}
+
+    .hero{padding-top:1.6rem;padding-bottom:2.2rem}
+    .kicker{margin-bottom:.9rem;font-size:.92rem}
+    .deadline{font-size:2.65rem}
+    .hero p{margin-top:.95rem;font-size:.98rem}
+    .hero .call{display:block;text-align:center;margin-top:1.2rem;padding:.85rem 1rem;font-size:1.05rem}
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{--card:#202a34}
+    .services,.deadlines{background:#33414e;border-color:#33414e}
+    .hero .call{background:#b5342b;color:#fff}
+    .hero .call:hover{background:#c9453a}
+  }
 </style>
 
 </head>
@@ -283,7 +303,7 @@
   <div class="wrap hero">
     <p class="crumb"><a href="/">← Все услуги</a></p>
     <h1>Политика конфиденциальности</h1>
-    <p>Как этот сайт обращается с данными посетителей и тех, кто обращается за услугами. Редакция от 18 декабря 2026 года.</p>
+    <p>Как этот сайт обращается с данными посетителей и тех, кто обращается за услугами. Редакция от 31 декабря 2026 года.</p>
   </div>
 
   <section id="operator">
@@ -297,7 +317,7 @@
     <div class="wrap">
       <h2>Какие данные и зачем</h2>
       <ul class="plain">
-        <li><b>Статистика посещений.</b> На сайте установлена Яндекс Метрика (без Вебвизора). Она собирает обезличенные сведения: страницы, источник перехода, тип устройства и браузера, примерное местоположение по IP-адресу, файлы cookie. Цель — понимать, какие страницы полезны. Данные обрабатывает ООО «Яндекс» по своим условиям.</li>
+        <li><b>Статистика посещений.</b> Если вы разрешили это в баннере, на сайте работает Яндекс Метрика (без Вебвизора). Без согласия её скрипт не загружается. Метрика собирает обезличенные сведения: страницы, источник перехода, тип устройства и браузера, примерное местоположение по IP-адресу, файлы cookie. Цель — понимать, какие страницы полезны. Данные обрабатывает ООО «Яндекс» по своим условиям.</li>
         <li><b>Обращения.</b> Если вы звоните или пишете, мы получаем номер телефона или адрес почты и то, что вы сами расскажете. Цель — ответить и, если договоримся, заключить и исполнить договор.</li>
         <li><b>Данные, полученные при расследовании.</b> Обрабатываются только по договору и соглашению о неразглашении, в объёме, нужном для работы, и возвращаются или уничтожаются по его условиям.</li>
       </ul>
@@ -308,6 +328,12 @@
   <section id="rights">
     <div class="wrap">
       <h2>Cookie и ваши права</h2>
+      <p class="lead">Метрика загружается и ставит файлы cookie только после вашего согласия в баннере. Изменить решение можно здесь в любой момент: при отказе Метрика отключается, а её файлы cookie на этом сайте удаляются. Сам выбор хранится в вашем браузере.</p>
+      <p class="choice">
+        <button type="button" class="btn" data-ym-consent="yes">Разрешить статистику</button>
+        <button type="button" class="btn" data-ym-consent="no">Отключить статистику</button>
+      </p>
+      <p class="lead" data-ym-status role="status">Кнопки работают при включённом JavaScript. Без него Метрика не загружается.</p>
       <p class="lead">Файлы cookie можно отключить или удалить в настройках браузера, сайт продолжит работать. Яндекс позволяет отказаться от Метрики своим блокировщиком: yandex.ru/support/metrica/general/opt-out.html. Вы можете запросить сведения об обработке ваших данных, их уточнение или удаление, написав на <a href="mailto:dfir-lab@ya.ru">dfir-lab@ya.ru</a>; ответим в сроки, установленные законом 152-ФЗ.</p>
     </div>
   </section>
